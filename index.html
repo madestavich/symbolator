@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symbolator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>⚡ Symbolator</h1>
+        <p class="subtitle">Генератор піксельних символів</p>
+      </header>
+
+      <div class="main-layout">
+        <div class="controls">
+          <div class="control-group">
+            <h3>Сітка</h3>
+            <div class="control-row">
+              <label>
+                Ширина
+                <input type="range" id="cols" min="3" max="24" value="8" />
+                <span class="value" id="cols-val">8</span>
+              </label>
+              <label>
+                Висота
+                <input type="range" id="rows" min="3" max="24" value="10" />
+                <span class="value" id="rows-val">10</span>
+              </label>
+              <label>
+                Піксель
+                <input
+                  type="range"
+                  id="pixelSize"
+                  min="8"
+                  max="48"
+                  value="28"
+                />
+                <span class="value" id="pixelSize-val">28px</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>Алгоритм</h3>
+            <div class="control-row">
+              <label>
+                Щільність
+                <input type="range" id="density" min="5" max="90" value="40" />
+                <span class="value" id="density-val">40%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Симетрія X
+                <input
+                  type="range"
+                  id="symmetryX"
+                  min="0"
+                  max="100"
+                  value="100"
+                />
+                <span class="value" id="symmetryX-val">100%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Симетрія Y
+                <input
+                  type="range"
+                  id="symmetryY"
+                  min="0"
+                  max="100"
+                  value="0"
+                />
+                <span class="value" id="symmetryY-val">0%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Хребет
+                <input type="range" id="spine" min="0" max="100" value="70" />
+                <span class="value" id="spine-val">70%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Перекладини
+                <input type="range" id="crossbars" min="0" max="8" value="2" />
+                <span class="value" id="crossbars-val">2</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Засічки
+                <input type="range" id="serifs" min="0" max="100" value="50" />
+                <span class="value" id="serifs-val">50%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Ерозія
+                <input type="range" id="erosion" min="0" max="100" value="0" />
+                <span class="value" id="erosion-val">0%</span>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                Шум
+                <input type="range" id="noise" min="0" max="100" value="0" />
+                <span class="value" id="noise-val">0%</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>Стиль</h3>
+            <div class="control-row">
+              <label>
+                Піксель
+                <input type="color" id="fgColor" value="#00ff88" />
+              </label>
+              <label>
+                Фон
+                <input type="color" id="bgColor" value="#0a0a1a" />
+              </label>
+              <label class="chip">
+                <input type="checkbox" id="showGrid" /> Сітка
+              </label>
+              <label class="chip">
+                <input type="checkbox" id="rounded" /> Округлені
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="generate" class="btn-primary">⚡ Генерувати</button>
+            <button id="exportPng" class="btn-secondary">📷 PNG</button>
+          </div>
+
+          <p class="hint">
+            Пробіл — перегенерація. Клік на піксель — вкл/викл.
+          </p>
+        </div>
+
+        <div class="output">
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <h3>Галерея</h3>
+          <button id="clearGallery" class="btn-small">Очистити</button>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
